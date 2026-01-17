@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 TrikTrok LIVE - Creat de UnuDePeNet</title>
+    <style>
+        /* RESET */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        /* APP CONTAINER */
+        .app-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* HEADER */
+        .header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            border-bottom: 2px solid #667eea;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .brand {
+            font-size: 10px;
+            color: #aaa;
+            text-align: right;
+        }
+        
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px;
+            gap: 5px;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        
+        .nav-item {
+            flex: 1;
+            min-width: 80px;
+            padding: 12px 15px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: #00ff88;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.5);
+        }
+        
+        /* CONTENT */
+        .content {
+            padding: 20px;
+            min-height: calc(100vh - 140px);
+        }
+        
+        .tab-content {
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* LOGIN SCREEN */
+        .login-container {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .login-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #00ff88, #00cc66);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-weight: 500;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 10px 0;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #00ff88, #00cc66);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        }
+        
+        /* STREAMS GRID */
+        .streams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stream-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stream-card:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+        }
+        
+        .stream-thumbnail {
+            height: 100px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        .stream-info {
+            padding: 12px;
+        }
+        
+        .stream-title {
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .streamer-name {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        
+        .viewer-count {
+            background: rgba(255, 0, 0, 0.3);
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            float: right;
+        }
+        
+        /* PROFILE */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .level-badge {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, gold, orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: black;
+            margin: 0 auto 20px;
+            border: 4px solid white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00ff88;
+        }
+        
+        /* LEADERBOARD */
+        .leaderboard {
+            margin-top: 20px;
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .rank {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .rank-1 { background: linear-gradient(135deg, gold, orange); color: black; }
+        .rank-2 { background: linear-gradient(135deg, silver, gray); }
+        .rank-3 { background: linear-gradient(135deg, #cd7f32, brown); }
+        
+        /* DONATION */
+        .donation-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .donation-btn {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .donation-btn:hover {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: #00ff88;
+        }
+        
+        /* LIVE STREAM VIEW */
+        .stream-view {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: black;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .stream-video {
+            width: 100%;
+            height: 40vh;
+            background: linear-gradient(135deg, #0f0c29, #302b63);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+        
+        .chat-container {
+            padding: 20px;
+        }
+        
+        .chat-messages {
+            height: 200px;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        /* MATCH COUNTDOWN */
+        .match-countdown {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            z-index: 2000;
+            border: 3px solid #667eea;
+            min-width: 300px;
+        }
+        
+        .countdown-number {
+            font-size: 72px;
+            color: #00ff88;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        /* INVITATION */
+        .invitation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .invitation-box {
+            background: linear-gradient(135deg, #0f0c29, #302b63);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 3px solid #667eea;
+            max-width: 90%;
+        }
+        
+        /* NOTIFICATIONS */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 25px;
+            border-radius: 12px;
+            border-left: 5px solid #00ff88;
+            z-index: 3000;
+            animation: slideInRight 0.3s ease-out;
+            max-width: 300px;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 500px) {
+            .navbar { padding: 8px; }
+            .nav-item { padding: 10px 12px; font-size: 14px; }
+            .streams-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="app">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo">🎮 TrikTrok</div>
+            <div class="brand">Creat de<br><strong>UnuDePeNet</strong></div>
+        </div>
+        
+        <!-- NAVBAR -->
+        <div class="navbar" id="navbar">
+            <div class="nav-item active" onclick="switchTab('login')">🔐 Login</div>
+            <div class="nav-item" onclick="switchTab('streams')">📺 LIVE</div>
+            <div class="nav-item" onclick="switchTab('leaderboard')">🏆 Top</div>
+            <div class="nav-item" onclick="switchTab('profile')">👤 Profil</div>
+            <div class="nav-item" onclick="switchTab('donate')">🎁 Donații</div>
+        </div>
+        
+        <!-- MAIN CONTENT -->
+        <div class="content" id="content">
+            
+            <!-- LOGIN TAB -->
+            <div id="loginTab" class="tab-content">
+                <div class="login-container">
+                    <h2 class="login-title">Bine ai venit!</h2>
+                    
+                    <div class="input-group">
+                        <label>👤 Username</label>
+                        <input type="text" id="username" placeholder="ex: QuantumWolf1234">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>🔒 Password</label>
+                        <input type="password" id="password" placeholder="••••••••">
+                    </div>
+                    
+                    <div class="input-group" style="display: none;" id="changeIdGroup">
+                        <label>🆔 Nume nou (o singură șansă!)</label>
+                        <input type="text" id="newDisplayName" placeholder="ex: EpicGamer">
+                    </div>
+                    
+                    <div class="input-group" style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="invisibleMode">
+                        <label style="margin: 0;">👻 Mod invizibil</label>
+                    </div>
+                    
+                    <button class="btn" onclick="login()">🚀 Conectează-te</button>
+                    
+                    <div style="margin-top: 25px; padding: 15px; background: rgba(255,0,0,0.1); border-radius: 10px; display: none;" id="loginError">
+                        <p id="errorText" style="color: #ff6b6b; text-align: center;"></p>
+                    </div>
+                    
+                    <div style="margin-top: 20px; color: #aaa; font-size: 12px; text-align: center;">
+                        <p>⚠️ După 3 încercări greșite, contul se blochează!</p>
+                        <p>📧 Support: daxoutofcontrol1@gmail.com</p>
+                        <p style="color: #667eea; margin-top: 10px;">🎮 <em>Creat cu pasiune de UnuDePeNet</em></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- STREAMS TAB -->
+            <div id="streamsTab" class="tab-content" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>📺 Stream-uri LIVE</h2>
+                    <button class="btn" onclick="startStream()" id="startStreamBtn" style="width: auto; padding: 10px 20px;">🎥 Start Stream</button>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <input type="text" placeholder="🔍 Caută stream..." style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white;">
+                </div>
+                
+                <div class="streams-grid" id="streamsList">
+                    <!-- Stream cards will be added here -->
+                </div>
+            </div>
+            
+            <!-- LEADERBOARD TAB -->
+            <div id="leaderboardTab" class="tab-content" style="display: none;">
+                <h2 style="margin-bottom: 20px;">🏆 Clasament Global</h2>
+                
+                <div class="leaderboard" id="leaderboardList">
+                    <!-- Leaderboard items will be added here -->
+                </div>
+            </div>
+            
+            <!-- PROFILE TAB -->
+            <div id="profileTab" class="tab-content" style="display: none;">
+                <div class="profile-card">
+                    <div class="level-badge" id="userLevelBadge">0</div>
+                    
+                    <h2 style="text-align: center;" id="userDisplayName">Loading...</h2>
+                    <p style="text-align: center; color: #aaa; font-size: 14px;" id="userId">ID: Loading...</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div>⭐ Puncte</div>
+                            <div class="stat-value" id="userPoints">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div>🪙 Monede</div>
+                            <div class="stat-value" id="userCoins">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div>👥 Invitații</div>
+                            <div class="stat-value" id="userInvites">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div>🎮 Meciuri</div>
+                            <div class="stat-value" id="userMatches">0</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="showDonationPanel()" style="margin-top: 20px;">🎁 Trimite Cadou</button>
+                    <button class="btn" onclick="changeDisplayName()" id="changeNameBtn" style="margin-top: 10px;">✏️ Schimbă Nume</button>
+                </div>
+            </div>
+            
+            <!-- DONATE TAB -->
+            <div id="donateTab" class="tab-content" style="display: none;">
+                <h2 style="margin-bottom: 20px;">🎁 Donații</h2>
+                
+                <div class="input-group">
+                    <label>Către utilizator:</label>
+                    <input type="text" id="donateTo" placeholder="ID sau nume utilizator">
+                </div>
+                
+                <h3 style="margin: 20px 0;">Selectează suma:</h3>
+                
+                <div class="donation-buttons">
+                    <div class="donation-btn" onclick="donatePoints(10)">
+                        <div style="font-size: 24px;">⭐</div>
+                        <div>10 Puncte</div>
+                    </div>
+                    <div class="donation-btn" onclick="donatePoints(50)">
+                        <div style="font-size: 24px;">⭐</div>
+                        <div>50 Puncte</div>
+                    </div>
+                    <div class="donation-btn" onclick="donatePoints(100)">
+                        <div style="font-size: 24px;">⭐</div>
+                        <div>100 Puncte</div>
+                    </div>
+                    <div class="donation-btn" onclick="donatePoints(500)">
+                        <div style="font-size: 24px;">⭐</div>
+                        <div>500 Puncte</div>
+                    </div>
+                    <div class="donation-btn" onclick="donatePoints(1000)">
+                        <div style="font-size: 24px;">⭐</div>
+                        <div>1000 Puncte</div>
+                    </div>
+                    <div class="donation-btn" onclick="donatePoints(5000)">
+                        <div style="font-size: 24px;">⭐</div>
+                        <div>5000 Puncte</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 15px; background: rgba(0,255,136,0.1); border-radius: 12px;">
+                    <h4>🏆 Sistem de Niveluri:</h4>
+                    <p>La fiecare <strong>100 puncte</strong> donate, nivelul tău crește!</p>
+                    <p>Nivelul curent: <span id="currentLevel" style="color: gold; font-weight: bold;">0</span></p>
+                    <progress id="levelProgress" value="0" max="100" style="width: 100%; height: 10px; border-radius: 5px;"></progress>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION CONTAINER -->
+    <div id="notificationContainer"></div>
+
+    <script>
+        // VARIABILE GLOBALE
+        let currentUser = null;
+        let userPoints = 0;
+        let userLevel = 0;
+        let socket = null;
+        let currentTab = 'login';
+        let failedAttempts = 0;
+        
+        // SERVER CONFIG - MODIFICĂ AICI!
+        const SERVER_URL = 'http://192.168.178.24:5000';  // IP-UL TĂU
+        
+        // INIT
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAutoLogin();
+            setupSocket();
+        });
+        
+        // FUNCȚII TAB NAVIGATION
+        function switchTab(tabName) {
+            if (!currentUser && tabName !== 'login') {
+                showNotification('⚠️ Te rog loghează-te mai întâi!', 'warning');
+                tabName = 'login';
+            }
+            
+            // Ascunde toate tab-urile
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            
+            // Elimină active de la toate tab-urile
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Arată tab-ul selectat
+            document.getElementById(tabName + 'Tab').style.display = 'block';
+            
+            // Marchează tab-ul ca activ
+            document.querySelectorAll('.nav-item').forEach(item => {
+                if (item.textContent.includes(getTabIcon(tabName))) {
+                    item.classList.add('active');
+                }
+            });
+            
+            currentTab = tabName;
+            
+            // Încarcă date specifice tab-ului
+            switch(tabName) {
+                case 'streams':
+                    loadStreams();
+                    break;
+                case 'leaderboard':
+                    loadLeaderboard();
+                    break;
+                case 'profile':
+                    updateProfile();
+                    break;
+            }
+        }
+        
+        function getTabIcon(tabName) {
+            const icons = {
+                'login': '🔐',
+                'streams': '📺',
+                'leaderboard': '🏆',
+                'profile': '👤',
+                'donate': '🎁'
+            };
+            return icons[tabName] || '📱';
+        }
+        
+        // LOGIN SYSTEM
+        async function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const invisibleMode = document.getElementById('invisibleMode').checked;
+            
+            if (!username || !password) {
+                showNotification('❌ Completează username și password!', 'error');
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('loginError').style.display = 'none';
+            
+            try {
+                const response = await fetch(`${SERVER_URL}/api/login`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username, password})
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // SUCCESS
+                    currentUser = data;
+                    userPoints = data.points || 0;
+                    userLevel = data.level || 0;
+                    failedAttempts = 0;
+                    
+                    // Salvează în localStorage
+                    localStorage.setItem('triktrok_user', JSON.stringify({
+                        user_id: data.user_id,
+                        username: username,
+                        display_name: data.display_name,
+                        token: Date.now().toString(36)
+                    }));
+                    
+                    // Conectare WebSocket
+                    connectSocket(data.user_id, invisibleMode);
+                    
+                    // Arată buton schimbare ID dacă e posibil
+                    if (data.can_change_id) {
+                        document.getElementById('changeIdGroup').style.display = 'block';
+                    }
+                    
+                    // Ascunde formular login
+                    document.getElementById('loginTab').style.display = 'none';
+                    
+                    // Arată mesaj succes și merge la streams
+                    showNotification(`✅ Login reușit! Bine ai venit, ${data.display_name}!`, 'success');
+                    
+                    // După 2 secunde, mergi la streams
+                    setTimeout(() => {
+                        switchTab('streams');
+                        updateProfile();
+                    }, 1500);
+                    
+                } else {
+                    // FAILED
+                    failedAttempts++;
+                    
+                    if (failedAttempts >= 3) {
+                        document.getElementById('errorText').textContent = 
+                            '🔒 Cont blocat! Contactează support: daxoutofcontrol1@gmail.com';
+                        document.getElementById('loginError').style.display = 'block';
+                        showNotification('🚨 Prea multe încercări greșite! Cont blocat.', 'error');
+                    } else {
+                        document.getElementById('errorText').textContent = 
+                            `❌ ${data.error} (Încercări rămase: ${3 - failedAttempts})`;
+                        document.getElementById('loginError').style.display = 'block';
+                        showNotification(`❌ Login eșuat! Încercări rămase: ${3 - failedAttempts}`, 'error');
+                    }
+                }
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                showNotification('❌ Eroare la conectare la server!', 'error');
+            }
+        }
+        
+        // SOCKET.IO FUNCTIONS
+        function setupSocket() {
+            // Conectează-te la serverul Socket.IO
+            if (typeof io !== 'undefined') {
+                socket = io(SERVER_URL);
+                
+                socket.on('connect', () => {
+                    console.log('✅ Conectat la server WebSocket');
+                });
+                
+                socket.on('user_online', (data) => {
+                    showNotification(`🟢 ${data.display_name} este online!`, 'info');
+                });
+                
+                socket.on('new_donation', (data) => {
+                    showNotification(`🎁 ${data.from_name} a donat ${data.points} puncte către ${data.to_name}!`, 'success');
+                });
+                
+                socket.on('level_up', (data) => {
+                    showNotification(`🏆 ${data.display_name} a atins nivelul ${data.level}!`, 'success');
+                });
+                
+                socket.on('receive_invitation', (data) => {
+                    showInvitationModal(data);
+                });
+                
+                socket.on('match_started', (data) => {
+                    showMatchCountdown(data);
+                });
+                
+                socket.on('stream_started', (data) => {
+                    showNotification(`📺 ${data.display_name} a început un stream: ${data.title}`, 'info');
+                    if (currentTab === 'streams') loadStreams();
+                });
+            }
+        }
+        
+        function connectSocket(userId, invisible) {
+            if (socket && socket.connected) {
+                socket.emit('user_login', {
+                    user_id: userId,
+                    invisible: invisible
+                });
+            }
+        }
+        
+        // STREAM FUNCTIONS
+        async function loadStreams() {
+            try {
+                const response = await fetch(`${SERVER_URL}/api/streams`);
+                const data = await response.json();
+                
+                const streamsList = document.getElementById('streamsList');
+                streamsList.innerHTML = '';
+                
+                if (data.streams && data.streams.length > 0) {
+                    data.streams.forEach(stream => {
+                        if (!stream.is_private) {
+                            const streamCard = document.createElement('div');
+                            streamCard.className = 'stream-card';
+                            streamCard.onclick = () => watchStream(stream);
+                            
+                            streamCard.innerHTML = `
+                                <div class="stream-thumbnail">
+                                    ${getStreamIcon(stream.category)}
+                                </div>
+                                <div class="stream-info">
+                                    <div class="stream-title">${stream.title}</div>
+                                    <div class="streamer-name">${stream.display_name}</div>
+                                    <div class="viewer-count">🔥 ${stream.viewers}</div>
+                                </div>
+                            `;
+                            
+                            streamsList.appendChild(streamCard);
+                        }
+                    });
+                } else {
+                    streamsList.innerHTML = '<p style="text-align: center; color: #aaa; padding: 30px;">📡 Niciun stream live momentan. Fii primul care începe!</p>';
+                }
+                
+            } catch (error) {
+                console.error('Error loading streams:', error);
+            }
+        }
+        
+        function getStreamIcon(category) {
+            const icons = {
+                'Gaming': '🎮',
+                'Music': '🎵',
+                'Chat': '💬',
+                'Just Chatting': '🗣️',
+                'IRL': '📱'
+            };
+            return icons[category] || '📺';
+        }
+        
+        function startStream() {
+            if (!currentUser) {
+                showNotification('⚠️ Te rog loghează-te mai întâi!', 'warning');
+                return;
+            }
+            
+            const title = prompt('Titlul stream-ului tău:', 'Live Streaming TrikTrok');
+            if (!title) return;
+            
+            const category = prompt('Categoria (Gaming, Music, Chat, IRL):', 'Gaming');
+            
+            if (socket) {
+                socket.emit('start_stream', {
+                    user_id: currentUser.user_id,
+                    title: title,
+                    category: category || 'Gaming',
+                    is_private: false
+                });
+                
+                showNotification('🎥 Stream-ul tău a început!', 'success');
+            }
+        }
+        
+        function watchStream(stream) {
+            if (!currentUser) {
+                showNotification('⚠️ Te rog loghează-te pentru a viziona!', 'warning');
+                return;
+            }
+            
+            // Creează pagina de stream
+            document.getElementById('app').innerHTML = `
+                <div class="stream-view">
+                    <div class="header" onclick="exitStream()" style="cursor: pointer;">
+                        <div>← Înapoi</div>
+                    </div>
+                    
+                    <div class="stream-video">
+                        <div style="text-align: center;">
+                            <div style="font-size: 48px;">📡</div>
+                            <h2>${stream.display_name}</h2>
+                            <p>${stream.title}</p>
+                            <p>🔥 ${stream.viewers} spectatori</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-container">
+                        <h3>💬 Chat Live</h3>
+                        
+                        <div class="chat-messages" id="chatMessages">
+                            <p><strong>Sistem:</strong> Bine ai venit în chat!</p>
+                            <p><strong>${currentUser.display_name}:</strong> Salutare! 👋</p>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="chatInput" placeholder="Scrie un mesaj..." style="flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white;">
+                            <button class="btn" onclick="sendChatMessage('${stream.streamer_id}')" style="width: auto; padding: 12px 20px;">Trimite</button>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <h4>🎁 Trimite cadou streamer-ului:</h4>
+                            <div style="display: flex; gap: 10px; overflow-x: auto; padding: 10px 0;">
+                                <button class="btn" onclick="donateToStreamer('${stream.streamer_id}', 10)" style="width: auto; padding: 10px 15px;">🎈 10p</button>
+                                <button class="btn" onclick="donateToStreamer('${stream.streamer_id}', 50)" style="width: auto; padding: 10px 15px;">🏆 50p</button>
+                                <button class="btn" onclick="donateToStreamer('${stream.streamer_id}', 100)" style="width: auto; padding: 10px 15px;">👑 100p</button>
+                                <button class="btn" onclick="donateToStreamer('${stream.streamer_id}', 500)" style="width: auto; padding: 10px 15px;">⭐ 500p</button>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <button class="btn btn-success" onclick="sendInvitation('${stream.streamer_id}')">📩 Invită la meci</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function exitStream() {
+            location.reload(); // Revino la aplicația principală
+        }
+        
+        // LEADERBOARD
+        async function loadLeaderboard() {
+            try {
+                const response = await fetch(`${SERVER_URL}/api/leaderboard`);
+                const data = await response.json();
+                
+                const leaderboardList = document.getElementById('leaderboardList');
+                leaderboardList.innerHTML = '';
+                
+                if (data.leaderboard && data.leaderboard.length > 0) {
+                    data.leaderboard.forEach((user, index) => {
+                        const rankClass = index < 3 ? `rank-${index + 1}` : '';
+                        
+                        const item = document.createElement('div');
+                        item.className = 'leaderboard-item';
+                        item.innerHTML = `
+                            <div class="rank ${rankClass}">${index + 1}</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: bold;">${user.display_name}</div>
+                                <div style="font-size: 12px; color: #aaa;">
+                                    ⭐ ${user.points} puncte | 🎮 Level ${user.level}
+                                    ${user.online ? ' 🟢' : ' ⚫'} 
+                                    ${user.streaming ? ' 📺' : ''}
+                                </div>
+                            </div>
+                            <div style="width: 60px; text-align: center;">
+                                <div style="font-size: 24px;">${getLevelIcon(user.level)}</div>
+                            </div>
+                        `;
+                        
+                        leaderboardList.appendChild(item);
+                    });
+                }
+                
+            } catch (error) {
+                console.error('Error loading leaderboard:', error);
+            }
+        }
+        
+        function getLevelIcon(level) {
+            if (level >= 50) return '👑';
+            if (level >= 20) return '⭐';
+            if (level >= 10) return '🏆';
+            if (level >= 5) return '🎮';
+            return '👤';
+        }
+        
+        // PROFILE FUNCTIONS
+        function updateProfile() {
+            if (!currentUser) return;
+            
+            document.getElementById('userDisplayName').textContent = currentUser.display_name;
+            document.getElementById('userId').textContent = `ID: ${currentUser.user_id}`;
+            document.getElementById('userPoints').textContent = currentUser.points || 0;
+            document.getElementById('userCoins').textContent = currentUser.coins || 0;
+            document.getElementById('userLevelBadge').textContent = currentUser.level || 0;
+            document.getElementById('currentLevel').textContent = currentUser.level || 0;
+            document.getElementById('levelProgress').value = (currentUser.points || 0) % 100;
+            
+            // Buton schimbare nume
+            const changeNameBtn = document.getElementById('changeNameBtn');
+            if (currentUser.can_change_id) {
+                changeNameBtn.style.display = 'block';
+                changeNameBtn.onclick = () => changeDisplayName();
+            } else {
+                changeNameBtn.style.display = 'none';
+            }
+        }
+        
+        function changeDisplayName() {
+            if (!currentUser || !currentUser.can_change_id) {
+                showNotification('❌ Ai folosit deja opțiunea de schimbare nume!', 'error');
+                return;
+            }
+            
+            const newName = prompt('Introdu noul tău nume de afișare (max 20 caractere):', currentUser.display_name);
+            if (!newName || newName.length > 20) {
+                showNotification('❌ Nume invalid!', 'error');
+                return;
+            }
+            
+            // Trimite la server
+            fetch(`${SERVER_URL}/api/change_id`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    user_id: currentUser.user_id,
+                    new_display_name: newName
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    currentUser.display_name = newName;
+                    currentUser.can_change_id = false;
+                    updateProfile();
+                    showNotification('✅ Nume schimbat cu succes!', 'success');
+                } else {
+                    showNotification(`❌ ${data.error}`, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error changing name:', error);
+                showNotification('❌ Eroare la schimbarea numelui!', 'error');
+            });
+        }
+        
+        // DONATION FUNCTIONS
+        function showDonationPanel() {
+            switchTab('donate');
+        }
+        
+        function donatePoints(amount) {
+            if (!currentUser) {
+                showNotification('⚠️ Te rog loghează-te mai întâi!', 'warning');
+                return;
+            }
+            
+            const toUser = document.getElementById('donateTo').value.trim();
+            if (!toUser) {
+                showNotification('❌ Specifică către cine donezi!', 'error');
+                return;
+            }
+            
+            // Verifică puncte suficiente
+            if (currentUser.points < amount) {
+                showNotification(`❌ Nu ai suficiente puncte! Ai doar ${currentUser.points} ⭐`, 'error');
+                return;
+            }
+            
+            // Aici ar trebui să faci request către server pentru donație
+            // Simulează pentru moment
+            currentUser.points -= amount;
+            updateProfile();
+            
+            showNotification(`✅ Ai donat ${amount} puncte către ${toUser}!`, 'success');
+            
+            // Resetează câmpul
+            document.getElementById('donateTo').value = '';
+        }
+        
+        function donateToStreamer(streamerId, amount) {
+            donatePoints(amount);
+            // Aici ar trebui să apelezi API-ul de donație cu streamerId
+        }
+        
+        // INVITATION SYSTEM
+        function sendInvitation(toUserId) {
+            if (!currentUser || !socket) {
+                showNotification('⚠️ Nu ești conectat!', 'warning');
+                return;
+            }
+            
+            socket.emit('send_invitation', {
+                from_user_id: currentUser.user_id,
+                to_user_id: toUserId
+            });
+            
+            showNotification('📩 Invitație trimisă!', 'success');
+        }
+        
+        function showInvitationModal(data) {
+            const modal = document.createElement('div');
+            modal.className = 'invitation-modal';
+            modal.innerHTML = `
+                <div class="invitation-box">
+                    <h2>🎮 Invitație la meci!</h2>
+                    <p style="margin: 20px 0; font-size: 18px;">
+                        <strong>${data.from_name}</strong> te invită la un meci!
+                    </p>
+                    <div style="display: flex; gap: 15px; justify-content: center;">
+                        <button class="btn btn-success" onclick="acceptInvitation('${data.invitation_id}')">✅ Accept</button>
+                        <button class="btn btn-danger" onclick="declineInvitation('${data.invitation_id}')">❌ Refuz</button>
+                    </div>
+                    <p style="margin-top: 20px; color: #aaa; font-size: 12px;">
+                        ⚠️ Dacă refuzi, nu vei mai primi invitații de la această persoană pentru 3 minute.
+                    </p>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Auto-decline după 30 secunde
+            setTimeout(() => {
+                if (document.body.contains(modal)) {
+                    modal.remove();
+                    declineInvitation(data.invitation_id);
+                }
+            }, 30000);
+        }
+        
+        function acceptInvitation(invitationId) {
+            if (socket) {
+                socket.emit('accept_invitation', { invitation_id: invitationId });
+            }
+            
+            // Remove modal
+            document.querySelector('.invitation-modal')?.remove();
+            showNotification('✅ Invitație acceptată! Pregătește-te pentru meci!', 'success');
+        }
+        
+        function declineInvitation(invitationId) {
+            // Remove modal
+            document.querySelector('.invitation-modal')?.remove();
+            showNotification('❌ Invitație refuzată.', 'info');
+        }
+        
+        // MATCH SYSTEM
+        function showMatchCountdown(data) {
+            const countdownModal = document.createElement('div');
+            countdownModal.className = 'match-countdown';
+            countdownModal.innerHTML = `
+                <h2>🎮 Meci început!</h2>
+                <p style="margin: 15px 0;">vs <strong>${data.opponent_name}</strong></p>
+                <div class="countdown-number" id="matchTimer">5:00</div>
+                <p style="color: #aaa; margin: 20px 0;">
+                    ⏳ Meciul durează 5 minute<br>
+                    🚫 Nu poți ieși în acest timp
+                </p>
+                <button class="btn btn-danger" onclick="endMatch()">🚨 FORȚEATĂ ÎNCHIDERE</button>
+            `;
+            
+            document.body.appendChild(countdownModal);
+            
+            // Start countdown
+            let timeLeft = data.countdown || 300;
+            const timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('matchTimer').textContent = 
+                    `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    endMatch();
+                }
+            }, 1000);
+            
+            // Store interval for cleanup
+            window.matchTimerInterval = timerInterval;
+        }
+        
+        function endMatch() {
+            // Cleanup
+            if (window.matchTimerInterval) {
+                clearInterval(window.matchTimerInterval);
+            }
+            
+            // Remove modal
+            document.querySelector('.match-countdown')?.remove();
+            
+            showNotification('🎮 Meci terminat!', 'info');
+        }
+        
+        // CHAT FUNCTIONS
+        function sendChatMessage(streamerId) {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const chatMessages = document.getElementById('chatMessages');
+            const messageElement = document.createElement('p');
+            messageElement.innerHTML = `<strong>${currentUser.display_name}:</strong> ${message}`;
+            
+            chatMessages.appendChild(messageElement);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Clear input
+            input.value = '';
+            
+            // Simulează răspuns
+            setTimeout(() => {
+                const responses = [
+                    "Nice! 😄",
+                    "GG everyone! 🎮",
+                    "Welcome to the stream! 👋",
+                    "Thanks for watching! ❤️"
+                ];
+                const botResponse = document.createElement('p');
+                botResponse.innerHTML = `<strong>Streamer:</strong> ${responses[Math.floor(Math.random() * responses.length)]}`;
+                chatMessages.appendChild(botResponse);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 2000);
+        }
+        
+        // UTILITY FUNCTIONS
+        function checkAutoLogin() {
+            const savedUser = localStorage.getItem('triktrok_user');
+            if (savedUser) {
+                try {
+                    const user = JSON.parse(savedUser);
+                    document.getElementById('username').value = user.username;
+                    showNotification('🔍 Utilizator găsit! Completează parola.', 'info');
+                } catch (e) {
+                    // Ignoră erori
+                }
+            }
+        }
+        
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            
+            // Culori după tip
+            const colors = {
+                'success': '#00ff88',
+                'error': '#ff6b6b',
+                'warning': '#ffa726',
+                'info': '#667eea'
+            };
+            
+            notification.style.borderLeftColor = colors[type] || colors.info;
+            notification.innerHTML = message;
+            
+            container.appendChild(notification);
+            
+            // Remove după 5 secunde
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (container.contains(notification)) {
+                        container.removeChild(notification);
+                    }
+                }, 300);
+            }, 5000);
+        }
+        
+        // LOGOUT
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('triktrok_user');
+            showNotification('👋 La revedere!', 'info');
+            switchTab('login');
+        }
+        
+        // ADD LOGOUT BUTTON TO HEADER
+        function addLogoutButton() {
+            const header = document.querySelector('.header');
+            if (header && currentUser) {
+                if (!document.getElementById('logoutBtn')) {
+                    const logoutBtn = document.createElement('div');
+                    logoutBtn.id = 'logoutBtn';
+                    logoutBtn.innerHTML = '🚪';
+                    logoutBtn.style.cursor = 'pointer';
+                    logoutBtn.style.fontSize = '20px';
+                    logoutBtn.onclick = logout;
+                    header.appendChild(logoutBtn);
+                }
+            }
+        }
+        
+        // Update profile periodically
+        setInterval(() => {
+            if (currentUser) {
+                updateProfile();
+                addLogoutButton();
+            }
+        }, 30000);
+        
+        // INITIALIZE SOCKET.IO IF AVAILABLE
+        if (typeof io !== 'undefined') {
+            setTimeout(setupSocket, 1000);
+        }
+        
+    </script>
+    
+    <!-- Socket.IO Library -->
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+</body>
+</html>
